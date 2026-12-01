@@ -26,8 +26,12 @@ void settings_default(settings_t *settings);
 
 void set_resolution(game_t *game, int width, int height);
 
-// Sets the max resolution for the screen
+// Sets the max resolution for the screen (prolly deprecated atp lmao)
 
 void set_max_resolution(game_t *game, int width, int height);
+
+// toggles fullscreen using SDL2
+
+void set_fullscreen(game_t *game, bool fullscreen);
 
 #endif

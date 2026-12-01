@@ -1,4 +1,5 @@
 #include "render.h"
+#include "graphics.h"
 
 #include <SDL2/SDL.h>
 
@@ -8,10 +9,13 @@ void render_game(game_t *game, Uint32 start) {
   SDL_SetRenderDrawColor(game->renderer, 255, 255, 255, 250);
   SDL_RenderClear(game->renderer);
 
-  SDL_Rect rect = {(int)game->ui.x, 300, 50, 50};
+  if (game->ui.screen == SCREEN_MAIN_MENU) {
+    menu_render(game);
+  }
 
-  SDL_SetRenderDrawColor(game->renderer, 0, 0, 255, 255);
-  SDL_RenderFillRect(game->renderer, &rect);
+  //draw_rect(game, (SDL_Rect){(int)game->ui.x, 300, 50, 50}, (SDL_Color){0, 0, 255, 255});
+  
+  //draw_progress_bar(game, (SDL_Rect){0, 0, 400, 30}, game->ui.x/game->settings.screen_width, (SDL_Color){50, 180, 100, 255}, (SDL_Color){50, 60, 70, 255});
 
   SDL_RenderPresent(game->renderer);
 

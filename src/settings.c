@@ -36,3 +36,15 @@ void set_resolution(game_t *game, int width, int height) {
   game->settings.screen_width = width;
   game->settings.screen_height = height;
 }
+
+void set_fullscreen(game_t *game, bool fullscreen) {
+  game->settings.fullscreen = fullscreen;
+  
+  if (fullscreen == true) {
+    SDL_SetWindowFullscreen(game->window, SDL_WINDOW_FULLSCREEN_DESKTOP);
+  }
+
+  if (fullscreen == false) {
+    SDL_SetWindowFullscreen(game->window, 0);
+  }
+}

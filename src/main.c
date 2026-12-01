@@ -3,6 +3,9 @@
 #include "events.h"
 #include "render.h"
 #include "update.h"
+#include "graphics.h"
+#include "menu.h"
+#include "ui.h"
 
 #include <SDL2/SDL.h>
 #include <stdbool.h>
@@ -18,6 +21,8 @@ int main(){
 
   game.ui.x = 0.0;
   game.ui.speed = 100.0;
+  game.ui.screen = SCREEN_MAIN_MENU;
+  menu_init(&game);
 
   // Creating the initial window
   

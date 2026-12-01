@@ -1,24 +1,35 @@
-CC       := gcc
-CFLAGS   := -Wall -Werror -std=c17
-TARGET   := JustASub
+CC        := gcc
+CFLAGS    := -Wall -Werror -std=c17
+CPPFLAGS  := -Iinclude 
+TARGET    := JustASub
 LIBS      := -lSDL2 -lm
+
 HW        := 11
+SRC_DIR 	:= src
+BUILD_DIR := build
+BIN       := $(BUILD_DIR)/$(TARGET)
 
-SRC      := $(wildcard *.c)
-OBJ      := $(SRC:.c=.o)
+SRC       := $(wildcard $(SRC_DIR)/*.c)
+OBJ       := $(SRC:$(SRC_DIR)/%.c=$(BUILD_DIR)/%.o)
 
 
-.PHONY: all run clean
+.PHONY: all run clean save
 all: run
 
-$(TARGET): $(OBJ)
+$(BIN): $(OBJ)
 	$(CC) $(OBJ) -o $@ $(LIBS)
 
-run: $(TARGET)
-	./$(TARGET)
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c | $(BUILD_DIR)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+
+$(BUILD_DIR):
+	mkdir -p $(BUILD_DIR)
+
+run: $(BIN)
+	./$(BIN)
 
 clean:
-	rm -f $(OBJ) $(TARGET)
+	rm -f $(OBJ) $(BIN)
 
 save:
 	git add .
