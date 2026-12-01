@@ -1,91 +1,96 @@
+#include "game.h"
+#include "settings.h"
+#include "events.h"
+#include "render.h"
+#include "update.h"
+
 #include <SDL2/SDL.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 
-#define SCREEN_WIDTH 1280
-#define SCREEN_HEIGHT 720
-
-#define FPS (30)
-#define FRAME_TIME (1000 / FPS)
-
 int main(){  
-  // Creating the initial window
+  // Setting game state
 
+  game_t game = (game_t){0};
+  game.running = true;
+  settings_default(&game.settings);
+
+  game.ui.x = 0.0;
+  game.ui.speed = 100.0;
+
+  // Creating the initial window
+  
   if (SDL_Init(SDL_INIT_VIDEO) < 0){
     printf("Couldn't initialize SDL: %s\n", SDL_GetError());
     return EXIT_FAILURE;
   }
 
-  SDL_Window *window = SDL_CreateWindow("Example: 0", SDL_WINDOWPOS_UNDEFINED,
-					SDL_WINDOWPOS_UNDEFINED, SCREEN_WIDTH, SCREEN_HEIGHT, 0);
-  if (!window){
-    printf("Failed to open %d x %d window: %s\n", SCREEN_WIDTH, SCREEN_HEIGHT, SDL_GetError());
+  game.window = SDL_CreateWindow("Example: 0", SDL_WINDOWPOS_UNDEFINED,
+					SDL_WINDOWPOS_UNDEFINED, game.settings.screen_width, game.settings.screen_height, 0);
+  if (!game.window){
+    printf("Failed to open %d x %d window: %s\n", game.settings.screen_width,
+           game.settings.screen_height, SDL_GetError());
     return EXIT_FAILURE;
   }
 
-  SDL_Renderer *renderer = SDL_CreateRenderer(
-      window,
+  game.renderer = SDL_CreateRenderer(
+      game.window,
       -1,
       SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC
   );
 
-  // Setting up the game loop
-
-  bool running = true;
-  double x = 0.0;
-  double speed = 100.0;
-  
-  Uint64 previous = SDL_GetPerformanceCounter();
-
-  SDL_Event event;
-
-  while (running) {
-    Uint32 start = SDL_GetTicks();
-
-    // Event handing
-
-    while (SDL_PollEvent(&event)) {
-      if (event.type == SDL_QUIT) {
-        running = false;
-      }
-    }
-
-
-    // Data updating
-    Uint64 current = SDL_GetPerformanceCounter();
-
-    double dt = (double)(current - previous) / SDL_GetPerformanceFrequency();
-
-    previous = current;
-
-    x += speed * dt;
-
-    if (x >= SCREEN_WIDTH) {
-      x = 0;
-    }
-
-    // Rendering
-
-    SDL_SetRenderDrawColor(renderer, 255, 255, 255, 250);
-    SDL_RenderClear(renderer);
-
-    SDL_Rect rect = {x, 300, 50, 50};
-
-    SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);
-    SDL_RenderFillRect(renderer, &rect);
-
-    SDL_RenderPresent(renderer);
-
-    Uint32 elapsed = SDL_GetTicks() - start;
-
-    if (elapsed < FRAME_TIME) {
-      SDL_Delay(FRAME_TIME - elapsed);
-    }
+  if (game.renderer == NULL) {
+    SDL_DestroyWindow(game.window);
+    SDL_Quit();
+    return EXIT_FAILURE;
   }
 
-  SDL_DestroyWindow(window);
-  SDL_DestroyRenderer(renderer);
+  SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "linear");
+  SDL_RenderSetLogicalSize(game.renderer,game.settings.screen_width,
+                           game.settings.screen_height);
+
+  // Updating resolution
+
+  SDL_DisplayMode display;
+
+  SDL_GetCurrentDisplayMode(0, &display);
+
+  //set_max_resolution(&game, display.w, display.h);
+
+  // Game loop
+ 
+  Uint64 previous = SDL_GetPerformanceCounter();
+
+  while (game.running) {
+    Uint32 start = SDL_GetTicks();
+
+    // Calculating delta time for frame-rate independent movement
+    
+    Uint64 current = SDL_GetPerformanceCounter();
+    double dt = (double)(current - previous) / SDL_GetPerformanceFrequency();
+    previous = current;
+
+    if (dt > 0.05) {
+      dt = 0.05;
+    }
+
+    // Event handing
+    
+    handle_events(&game);
+
+    // Data updating
+    
+    ui_update(&(game.ui), dt, game.settings.screen_width);
+    game_update(&game);
+
+    // Rendering
+    
+    render_game(&game, start);
+  }
+
+  SDL_DestroyRenderer(game.renderer);
+  SDL_DestroyWindow(game.window);
   SDL_Quit();
   return EXIT_SUCCESS;
 }
