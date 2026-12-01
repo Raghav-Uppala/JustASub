@@ -6,8 +6,7 @@
 #define SCREEN_WIDTH 1280
 #define SCREEN_HEIGHT 720
 
-int main(){
-  
+int main(){  
   // Creating the initial window
 
   if (SDL_Init(SDL_INIT_VIDEO) < 0){
@@ -27,7 +26,11 @@ int main(){
   // Setting up the game loop
 
   bool running = true;
-  int x = 0;
+  double x = 0.0;
+  double speed = 100.0;
+  
+  Uint64 previous = SDL_GetPerformanceCounter();
+
   SDL_Event event;
 
   while (running) {
@@ -37,7 +40,13 @@ int main(){
       }
     }
 
-    x++;
+    Uint64 current = SDL_GetPerformanceCounter();
+
+    double dt = (double)(current - previous) / SDL_GetPerformanceFrequency();
+
+    previous = current;
+
+    x += speed * dt;
 
     if (x >= SCREEN_WIDTH) {
       x = 0;
@@ -52,7 +61,7 @@ int main(){
     SDL_RenderFillRect(renderer, &rect);
 
     SDL_RenderPresent(renderer);
-    SDL_Delay(0);
+    SDL_Delay(16);
   }
 
   SDL_DestroyWindow(window);
