@@ -6,6 +6,9 @@
 #define SCREEN_WIDTH 1280
 #define SCREEN_HEIGHT 720
 
+#define FPS (30)
+#define FRAME_TIME (1000 / FPS)
+
 int main(){  
   // Creating the initial window
 
@@ -21,7 +24,11 @@ int main(){
     return EXIT_FAILURE;
   }
 
-  SDL_Renderer *renderer = SDL_CreateRenderer(window, -1, 0);
+  SDL_Renderer *renderer = SDL_CreateRenderer(
+      window,
+      -1,
+      SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC
+  );
 
   // Setting up the game loop
 
@@ -34,12 +41,18 @@ int main(){
   SDL_Event event;
 
   while (running) {
+    Uint32 start = SDL_GetTicks();
+
+    // Event handing
+
     while (SDL_PollEvent(&event)) {
       if (event.type == SDL_QUIT) {
         running = false;
       }
     }
 
+
+    // Data updating
     Uint64 current = SDL_GetPerformanceCounter();
 
     double dt = (double)(current - previous) / SDL_GetPerformanceFrequency();
@@ -52,6 +65,8 @@ int main(){
       x = 0;
     }
 
+    // Rendering
+
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 250);
     SDL_RenderClear(renderer);
 
@@ -61,7 +76,12 @@ int main(){
     SDL_RenderFillRect(renderer, &rect);
 
     SDL_RenderPresent(renderer);
-    SDL_Delay(16);
+
+    Uint32 elapsed = SDL_GetTicks() - start;
+
+    if (elapsed < FRAME_TIME) {
+      SDL_Delay(FRAME_TIME - elapsed);
+    }
   }
 
   SDL_DestroyWindow(window);
