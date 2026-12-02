@@ -20,7 +20,8 @@ void handle_game_events(game_t *game, SDL_Event *event, double dt) {
     }
   }
 
-  if (event->type == SDL_MOUSEMOTION) {
+  if ((event->type == SDL_MOUSEMOTION &&
+      (game->paused == false))) {
     int x = event->motion.x;
     int y = event->motion.y;
 
@@ -29,7 +30,8 @@ void handle_game_events(game_t *game, SDL_Event *event, double dt) {
   }
 
   if ((event->type == SDL_MOUSEBUTTONDOWN) &&
-      (event->button.button == SDL_BUTTON_LEFT)) {
+      (event->button.button == SDL_BUTTON_LEFT) &&
+      (game->paused == false)) {
     int x = event->motion.x;
     int y = event->motion.y;
     if (hover_button(game, &game->dashboard.oxygen_pump, x, y) == true) {
