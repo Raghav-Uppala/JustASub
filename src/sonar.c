@@ -3,7 +3,8 @@
 #include "sonar.h"
 #include "game.h"
 
-#define PI 3.14159265358979323846
+#define PI (3.14159265358979323846)
+#define SWEEP_SEGMENTS (120)
 
 void sonar_update(game_t *game, double dt) {
   sonar_t *sonar = &game->sonar;
@@ -107,37 +108,119 @@ void sonar_render(game_t *game) {
 
   SDL_RenderCopy(renderer, sonar->background, NULL, &bounds);
 
-  SDL_BlendMode previous_blend;
-  SDL_GetRenderDrawBlendMode(renderer, &previous_blend);
-  SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
+  if (sonar->sweep == NULL) {
+    int center = size / 2;
 
-  for (int i = 60; i >= 0; i--) {
-    double rad = (sonar->angle - i) * PI / 180.0;
-    int alpha = (int)(160.0 * (1.0 - i / 60.0));
+    SDL_Texture *texture = SDL_CreateTexture(
+      renderer,
+      SDL_PIXELFORMAT_RGBA8888,
+      SDL_TEXTUREACCESS_TARGET,
+      size,
+      size
+    );
 
-    SDL_SetRenderDrawColor(renderer, 40, 255, 100, alpha);
+    if (texture == NULL) {
+      return;
+    }
+
+    SDL_Texture *previous = SDL_GetRenderTarget(renderer);
+
+    if (SDL_SetRenderTarget(renderer, texture) != 0) {
+      SDL_DestroyTexture(texture);
+      return;
+    }
+
+    SDL_BlendMode previous_blend;
+    SDL_GetRenderDrawBlendMode(renderer, &previous_blend);
+    SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_NONE);
+
+    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 0);
+    SDL_RenderClear(renderer);
+
+    SDL_Vertex vertices[SWEEP_SEGMENTS * 3];
+    double trail = 60.0;
+
+    for (int i = 0; i < SWEEP_SEGMENTS; i++) {
+      double t0 = (double)i / SWEEP_SEGMENTS;
+      double t1 = (double)(i + 1) / SWEEP_SEGMENTS;
+    
+      double a0 = (-trail + trail * t0) * PI / 180.0;
+      double a1 = (-trail + trail * t1) * PI / 180.0;
+    
+      Uint8 alpha = (Uint8)(160.0 * (t0 + t1) / 2.0);
+      SDL_Color color = {40, 255, 100, alpha};
+    
+      vertices[i * 3] = (SDL_Vertex){
+        .position = {center, center},
+        .color = color
+      };
+    
+      vertices[i * 3 + 1] = (SDL_Vertex){
+        .position = {
+          center + radius * cos(a0),
+          center + radius * sin(a0)
+        },
+        .color = color
+      };
+    
+      vertices[i * 3 + 2] = (SDL_Vertex){
+        .position = {
+          center + radius * cos(a1),
+          center + radius * sin(a1)
+        },
+        .color = color
+      };
+    }
+
+    SDL_RenderGeometry(
+      renderer,
+      NULL,
+      vertices,
+      SWEEP_SEGMENTS * 3,
+      NULL,
+      0
+    );
+
+    SDL_SetRenderDrawColor(renderer, 100, 255, 150, 255);
 
     SDL_RenderDrawLine(
       renderer,
-      cx, cy,
-      cx + (int)(radius * cos(rad)),
-      cy + (int)(radius * sin(rad))
+      center, center,
+      center + radius, center
     );
+
+    SDL_SetRenderTarget(renderer, previous);
+    SDL_SetRenderDrawBlendMode(renderer, previous_blend);
+
+    SDL_SetTextureBlendMode(texture, SDL_BLENDMODE_BLEND);
+    SDL_SetTextureScaleMode(texture, SDL_ScaleModeLinear);
+
+    sonar->sweep = texture;
   }
 
-  double rad = sonar->angle * PI / 180.0;
-
-  SDL_SetRenderDrawColor(renderer, 100, 255, 150, 255);
-
-  SDL_RenderDrawLine(
+  SDL_RenderCopyEx(
     renderer,
-    cx, cy,
-    cx + (int)(radius * cos(rad)),
-    cy + (int)(radius * sin(rad))
+    sonar->sweep,
+    NULL,
+    &bounds,
+    sonar->angle,
+    NULL,
+    SDL_FLIP_NONE
   );
 
-  SDL_Rect center = {cx - 3, cy - 3, 7, 7};
-  SDL_RenderFillRect(renderer, &center);
+  //double rad = sonar->angle * PI / 180.0;
 
-  SDL_SetRenderDrawBlendMode(renderer, previous_blend);
+  //SDL_SetRenderDrawColor(renderer, 100, 255, 150, 255);
+
+  //SDL_RenderDrawLine(
+  //  renderer,
+  //  cx, cy,
+  //  cx + (int)(radius * cos(rad)),
+  //  cy + (int)(radius * sin(rad))
+  //);
+
+  //SDL_Rect center = {cx - 3, cy - 3, 7, 7};
+  //SDL_RenderFillRect(renderer, &center);
+
+  //SDL_SetRenderDrawBlendMode(renderer, previous_blend);
 }

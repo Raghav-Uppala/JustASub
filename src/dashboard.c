@@ -12,13 +12,6 @@ void dashboard_init(game_t *game) {
 void dashboard_render(game_t *game) {
   SDL_Color panel = {25, 40, 50, 255};
 
-  TTF_Font *font = TTF_OpenFont("assets/fonts/regular.ttf",
-                                24 * game->settings.supersample);
-  
-  if (!font) {
-    fprintf(stderr, "Font error: %s\n", TTF_GetError());
-  }
-
   char text[64];
 
   // Info bar

@@ -28,6 +28,7 @@ typedef struct {
   sonar_contact_t contacts[MAX_CONTACTS];
 
   SDL_Texture *background;
+  SDL_Texture *sweep;
 } sonar_t;
 
 void sonar_update(game_t *game, double dt);
