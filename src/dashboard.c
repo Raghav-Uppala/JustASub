@@ -24,8 +24,8 @@ void dashboard_render(game_t *game) {
 
   // Info bar
   draw_rect(game, (SDL_Rect){20, 20, 1240, 64}, panel);
-  if (TTF_SizeText(game->font, "JustASub!", &txtw, &txth) == 0) {
-    draw_text(game, game->font, "JustASub!", 30, 20 + (64 - txth / supersample) / 2, textc);
+  if (TTF_SizeText(game->font, "JUST A SUB", &txtw, &txth) == 0) {
+    draw_text(game, game->font, "JUST A SUB", 30, 20 + (64 - txth / supersample) / 2, textc);
   }
   snprintf(text, sizeof(text), "%.2f km", game->sub.distance / 1000);
   if (TTF_SizeText(game->font, "Distance", &txtw, &txth) == 0) {

@@ -73,6 +73,8 @@ int main(){
   SDL_RenderSetLogicalSize(game.renderer,game.settings.screen_width,
                            game.settings.screen_height);
 
+  SDL_RenderSetVSync(game.renderer, 1);
+
   SDL_RWops *rw = SDL_RWFromConstMem(
     assets_fonts_regular_ttf,
     assets_fonts_regular_ttf_len

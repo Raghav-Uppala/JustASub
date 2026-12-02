@@ -131,6 +131,7 @@ void handle_settings_events(game_t *game, SDL_Event *event) {
     setting->fps.right.hovered = hover_button(game, &(setting->fps.right), x, y);
     setting->difficulty.left.hovered = hover_button(game, &(setting->difficulty.left), x, y);
     setting->difficulty.right.hovered = hover_button(game, &(setting->difficulty.right), x, y);
+    setting->vsync.hovered = hover_button(game, &(setting->vsync), x, y);
   }
 
   if ((event->type == SDL_MOUSEBUTTONDOWN) &&
@@ -140,6 +141,22 @@ void handle_settings_events(game_t *game, SDL_Event *event) {
 
     click_selector(game, &(setting->fps), x, y, &(game->settings.fps));
     click_selector(game, &(setting->difficulty), x, y, &(game->settings.difficulty));
+    if (hover_button(game, &setting->vsync, x, y) == true) {
+      if (game->settings.vsync == false) {
+        SDL_RenderSetVSync(game->renderer, 1);
+        game->settings.vsync = true;
+        SDL_DestroyTexture(setting->vsync.texture.texture);
+        setting->vsync.texture.texture = NULL;
+        setting->vsync.text = "Enabled";
+      }
+      else if (game->settings.vsync == true) {
+        SDL_RenderSetVSync(game->renderer, 0);
+        game->settings.vsync = false;
+        SDL_DestroyTexture(setting->vsync.texture.texture);
+        setting->vsync.texture.texture = NULL;
+        setting->vsync.text = "Disabled";
+      }
+    }
   }
   
   if (event->type == SDL_KEYDOWN) {

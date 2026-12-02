@@ -24,6 +24,7 @@ typedef struct {
 typedef struct {
   selector_t fps;
   selector_t difficulty;
+  button_t vsync;
 } settings_page_t;
 
 // Adds default settings for every field
