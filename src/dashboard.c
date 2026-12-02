@@ -2,6 +2,7 @@
 
 #include "dashboard.h"
 #include "graphics.h"
+#include "sonar.h"
 #include "game.h"
 
 void dashboard_init(game_t *game) {
@@ -25,6 +26,7 @@ void dashboard_render(game_t *game) {
 
   // Sonar
   draw_rect(game, (SDL_Rect){20, 104, 590, 596}, panel);
+  sonar_render(game);
 
   // Oxygen
   draw_rect(game, (SDL_Rect){632, 104, 306, 294}, panel);

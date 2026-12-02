@@ -37,6 +37,19 @@ void submarine_init(game_t *game, submarine_t *sub) {
     .ttexture = {0},
     .text = "Pressure"
   };
+
+  game->sonar = (sonar_t){
+    .angle = 0.0,
+    .speed = 90.0,
+    .range = 500.0,
+    .fade_time = 4.0,
+
+    .center_x = 315,
+    .center_y = 402,
+    .radius = 260,
+
+    .background = NULL
+  };
 }
 
 void submarine_update(game_t *game, submarine_t *sub, double dt) {
