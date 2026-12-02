@@ -26,7 +26,7 @@ void spawn_obstacle(game_t *game, obstacle_t *obstacle, double min_dist,
     .vx = random_range(-10, 10),
     .vy = random_range(1, 50),
 
-    .radius = random_range(5.0, 25.0),
+    .radius = random_range(2.0, 7.0),
     .type = OBSTACLE_ROCK,
     .active = true
   };

@@ -15,9 +15,41 @@ void handle_game_events(game_t *game, SDL_Event *event, double dt) {
     }
 
     if (event->key.keysym.sym == SDLK_ESCAPE) {
-      // add pause menu
+      // pause menu
     }
-    return;
+  }
+
+  if (event->type == SDL_MOUSEMOTION) {
+    int x = event->motion.x;
+    int y = event->motion.y;
+
+    game->dashboard.oxygen_pump.hovered = hover_button(game, &(game->dashboard.oxygen_pump), x, y);
+    game->dashboard.pressure_valve.hovered = hover_button(game, &(game->dashboard.pressure_valve), x, y);
+  }
+
+  if ((event->type == SDL_MOUSEBUTTONDOWN) &&
+      (event->button.button == SDL_BUTTON_LEFT)) {
+    int x = event->motion.x;
+    int y = event->motion.y;
+    if (hover_button(game, &game->dashboard.oxygen_pump, x, y) == true) {
+      game->sub.oxygen_pump = !game->sub.oxygen_pump;
+      if (game->sub.oxygen_pump == true) {
+        game->dashboard.oxygen_pump.ncolor = game->dashboard.oxygen_pump.hcolor;
+      }
+      if (game->sub.oxygen_pump == false) {
+        game->dashboard.oxygen_pump.ncolor = (SDL_Color){70, 100, 120, 255};
+      }
+    }
+    if (hover_button(game, &game->dashboard.pressure_valve, x, y) == true) {
+      game->sub.pressure_valve = !game->sub.pressure_valve;
+      if (game->sub.pressure_valve == true) {
+        game->dashboard.pressure_valve.ncolor = game->dashboard.pressure_valve.hcolor;
+      }
+      if (game->sub.pressure_valve == false) {
+        game->dashboard.pressure_valve.ncolor = (SDL_Color){70, 100, 120, 255};
+      }
+    }
+   
   }
 }
 

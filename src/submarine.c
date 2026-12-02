@@ -8,7 +8,7 @@ void submarine_init(game_t *game, submarine_t *sub) {
     .pressure = 1.0,
     .hull = 1.0,
     .distance = 1.0,
-    .speed = 1.0,
+    .speed = 15.0,
     .heading = 1.0,
     .oxygen_pump = false,
     .pressure_valve = false,
@@ -37,6 +37,28 @@ void submarine_init(game_t *game, submarine_t *sub) {
     .texture = {0},
     .ttexture = {0},
     .text = "Pressure"
+  };
+
+  game->dashboard.oxygen_pump = (button_t) {
+    .rect = (SDL_Rect){700, 600, 200, 50},
+    .text = "Pump Oxygen",
+    .hovered = false,
+    .texture = {0}, 
+    .hcolor = (SDL_Color){30, 50, 65, 255},
+    .ncolor = (SDL_Color){70, 100, 120, 255},
+    .border = (SDL_Color){100, 130, 150, 255},
+    .tcolor = (SDL_Color){255, 255, 255, 255}
+  };
+
+  game->dashboard.pressure_valve = (button_t) {
+    .rect = (SDL_Rect){950, 600, 200, 50},
+    .text = "Release Pressure",
+    .hovered = false,
+    .texture = {0}, 
+    .hcolor = (SDL_Color){30, 50, 65, 255},
+    .ncolor = (SDL_Color){70, 100, 120, 255},
+    .border = (SDL_Color){100, 130, 150, 255},
+    .tcolor = (SDL_Color){255, 255, 255, 255}
   };
 
   game->sonar = (sonar_t){

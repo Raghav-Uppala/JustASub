@@ -228,14 +228,9 @@ void sonar_render(game_t *game) {
     int x = cx + (int)(dx * scale);
     int y = cy + (int)(dy * scale);
   
-    SDL_Rect blip = {
-      x - 3,
-      y - 3,
-      6,
-      6
-    };
-  
-    SDL_RenderFillRect(renderer, &blip);
+    int obstacle_radius = (int)ceil(obstacle->radius * scale);
+    
+    draw_circle(game, x, y, obstacle_radius, (SDL_Color){100, 255, 150, 255});
   }
 
   int sub_radius = (int)ceil(

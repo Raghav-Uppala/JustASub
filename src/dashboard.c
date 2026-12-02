@@ -5,10 +5,6 @@
 #include "sonar.h"
 #include "game.h"
 
-void dashboard_init(game_t *game) {
-  return;
-}
-
 void dashboard_render(game_t *game) {
   SDL_Color panel = {25, 40, 50, 255};
 
@@ -50,4 +46,6 @@ void dashboard_render(game_t *game) {
 
   // Controls
   draw_rect(game, (SDL_Rect){632, 546, 628, 154}, panel);
+  draw_button(game, &(game->dashboard.oxygen_pump), game->font);
+  draw_button(game, &(game->dashboard.pressure_valve), game->font);
 }
