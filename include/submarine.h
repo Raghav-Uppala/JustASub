@@ -17,6 +17,7 @@ typedef struct {
   double x;
   double y;
   
+  double col_radius;
   double distance;
   double speed;
   double heading;

@@ -11,7 +11,8 @@ void submarine_init(game_t *game, submarine_t *sub) {
     .speed = 1.0,
     .heading = 1.0,
     .oxygen_pump = false,
-    .pressure_valve = false
+    .pressure_valve = false,
+    .col_radius = 5.0
   };
 
   game->dashboard.oxygen = (gauge_t){

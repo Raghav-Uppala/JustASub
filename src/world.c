@@ -54,6 +54,17 @@ void world_update(game_t *game, double dt) {
 
     double distance_sq = dx * dx + dy * dy;
 
+    double collision_radius = game->sub.col_radius + obstacle->radius;
+
+    if (distance_sq <= collision_radius * collision_radius) {
+      game->sub.hull -= 0.15 * dt;
+
+      if (game->sub.hull < 0.0) {
+        game->sub.hull = 0.0;
+      }
+      spawn_obstacle(game, obstacle, 950.0, 1100.0);
+    }
+
     if (distance_sq > 1200.0 * 1200.0) {
       spawn_obstacle(game, obstacle, 950.0, 1100.0);
     }
