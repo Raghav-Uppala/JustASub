@@ -7,6 +7,7 @@
 #include "menu.h"
 #include "ui.h"
 
+#include <SDL2/SDL_ttf.h>
 #include <SDL2/SDL.h>
 #include <stdbool.h>
 #include <stdio.h>
@@ -23,6 +24,7 @@ int main(){
   game.ui.speed = 100.0;
   game.ui.screen = SCREEN_MAIN_MENU;
   menu_init(&game);
+  settings_init(&game);
 
   // Creating the initial window
   
@@ -31,11 +33,18 @@ int main(){
     return EXIT_FAILURE;
   }
 
+  if (TTF_Init() < 0) {
+    fprintf(stderr, "TTF Error: %s\n", TTF_GetError());
+    SDL_Quit();
+    return EXIT_FAILURE;
+  }
+
   game.window = SDL_CreateWindow("Example: 0", SDL_WINDOWPOS_UNDEFINED,
 					SDL_WINDOWPOS_UNDEFINED, game.settings.screen_width, game.settings.screen_height, 0);
   if (!game.window){
     printf("Failed to open %d x %d window: %s\n", game.settings.screen_width,
            game.settings.screen_height, SDL_GetError());
+    TTF_Quit();
     return EXIT_FAILURE;
   }
 
@@ -55,13 +64,11 @@ int main(){
   SDL_RenderSetLogicalSize(game.renderer,game.settings.screen_width,
                            game.settings.screen_height);
 
-  // Updating resolution
+  TTF_Font *font = TTF_OpenFont("assets/fonts/regular.ttf", 32 * game.settings.supersample);
 
-  SDL_DisplayMode display;
-
-  SDL_GetCurrentDisplayMode(0, &display);
-
-  //set_max_resolution(&game, display.w, display.h);
+  if (!font) {
+    fprintf(stderr, "Font error: %s\n", TTF_GetError());
+  }
 
   // Game loop
  
@@ -97,5 +104,6 @@ int main(){
   SDL_DestroyRenderer(game.renderer);
   SDL_DestroyWindow(game.window);
   SDL_Quit();
+  TTF_Quit();
   return EXIT_SUCCESS;
 }

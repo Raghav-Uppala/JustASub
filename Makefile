@@ -2,7 +2,7 @@ CC        := gcc
 CFLAGS    := -Wall -Werror -std=c17
 CPPFLAGS  := -Iinclude 
 TARGET    := JustASub
-LIBS      := -lSDL2 -lm
+LIBS      := -lSDL2 -lSDL2_ttf -lm
 
 HW        := 11
 SRC_DIR 	:= src
@@ -11,16 +11,19 @@ BIN       := $(BUILD_DIR)/$(TARGET)
 
 SRC       := $(wildcard $(SRC_DIR)/*.c)
 OBJ       := $(SRC:$(SRC_DIR)/%.c=$(BUILD_DIR)/%.o)
+DEP       := $(OBJ:.o=.d)
 
 
-.PHONY: all run clean save
+.PHONY: all run clean save compile 
 all: run
+
+compile: $(BIN)
 
 $(BIN): $(OBJ)
 	$(CC) $(OBJ) -o $@ $(LIBS)
 
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c | $(BUILD_DIR)
-	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+	$(CC) $(CPPFLAGS) $(CFLAGS) -MMD -MP -c $< -o $@
 
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
@@ -29,7 +32,7 @@ run: $(BIN)
 	./$(BIN)
 
 clean:
-	rm -f $(OBJ) $(BIN)
+	rm -f $(OBJ) $(DEP) $(BIN)
 
 save:
 	git add .
@@ -50,3 +53,5 @@ submit:
 .PHONY: verify
 verify:
 	~cs240/bin/sub-verify $(HW)
+
+-include $(DEP)

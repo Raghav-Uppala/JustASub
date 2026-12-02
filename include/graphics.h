@@ -2,30 +2,62 @@
 #define GRAPHICS_H
 
 #include <SDL2/SDL.h>
+#include <SDL2/SDL_ttf.h>
 #include <stdbool.h>
 
 typedef struct game game_t; 
 
 typedef struct {
   SDL_Rect rect;
-  const char *label;
+  const char *text;
   bool hovered;
   SDL_Color hcolor; // color when highlighted
   SDL_Color ncolor; // color when not highlighted
   SDL_Color border; // color of border
+  SDL_Color tcolor; // color of text 
 } button_t;
 
+typedef struct {
+  SDL_Rect rect;
+
+  button_t left;
+  button_t right;
+
+  const char *const *options;
+  char *text;
+  int count;
+  int selected;
+
+  SDL_Color bg;
+  SDL_Color border;
+  SDL_Color tcolor;
+  SDL_Color hcolor;
+  SDL_Color ncolor;
+} selector_t;
+
+void draw_text(game_t *game, TTF_Font *font, const char *text, int x,
+               int y, SDL_Color color);
+
+void draw_centered_text(game_t *game, TTF_Font *font, const char *text,
+                        SDL_Rect rect, SDL_Color color);
 
 void draw_rect(game_t *game, SDL_Rect rect, SDL_Color color);
 
 void draw_progress_bar(game_t *game, SDL_Rect bounds, double progress,
                        SDL_Color fg, SDL_Color bg);
 
-void draw_button(game_t *game, button_t *button);
+void draw_button(game_t *game, button_t *button, TTF_Font *font);
 
 // Checks if the given coords are in the button or not
 
 bool hover_button(game_t *game, button_t *button, int x, int y);
 
-#endif
+void selector_init(selector_t *selector);
 
+void selector_layout(selector_t *selector);
+
+void draw_selector(game_t *game, selector_t *selector, TTF_Font *font);
+
+void click_selector(game_t *game, selector_t *setting, int x, int y, int *option);
+
+#endif

@@ -11,6 +11,59 @@ void handle_menu_events(game_t *game, SDL_Event *event) {
     int y = event->motion.y;
 
     menu->play.hovered = hover_button(game, &(menu->play), x, y);
+    menu->quit.hovered = hover_button(game, &(menu->quit), x, y);
+    menu->settings.hovered = hover_button(game, &(menu->settings), x, y);
+  }
+
+  if ((event->type == SDL_MOUSEBUTTONDOWN) &&
+      (event->button.button == SDL_BUTTON_LEFT)) {
+    int x = event->motion.x;
+    int y = event->motion.y;
+    if (hover_button(game, &menu->play, x, y) == true) {
+      game->ui.screen = SCREEN_GAME;
+    }
+    
+    if (hover_button(game, &menu->settings, x, y) == true) {
+      game->ui.screen = SCREEN_SETTINGS;
+    }
+
+    if (hover_button(game, &menu->quit, x, y) == true) {
+      game->running = false;
+    }
+  }
+  
+  if (event->type == SDL_KEYDOWN) {
+    if (event->key.keysym.sym == SDLK_ESCAPE) {
+      game->running = false;
+    }
+  }
+}
+
+void handle_settings_events(game_t *game, SDL_Event *event) {
+  settings_page_t *setting = &(game->ui.setting);
+  if (event->type == SDL_MOUSEMOTION) {
+    int x = event->motion.x;
+    int y = event->motion.y;
+
+    setting->fps.left.hovered = hover_button(game, &(setting->fps.left), x, y);
+    setting->fps.right.hovered = hover_button(game, &(setting->fps.right), x, y);
+    setting->supersamp.left.hovered = hover_button(game, &(setting->supersamp.left), x, y);
+    setting->supersamp.right.hovered = hover_button(game, &(setting->supersamp.right), x, y);
+  }
+
+  if ((event->type == SDL_MOUSEBUTTONDOWN) &&
+      (event->button.button == SDL_BUTTON_LEFT)) {
+    int x = event->motion.x;
+    int y = event->motion.y;
+
+    click_selector(game, &(setting->fps), x, y, &(game->settings.fps));
+    click_selector(game, &(setting->supersamp), x, y, &(game->settings.supersample));
+  }
+  
+  if (event->type == SDL_KEYDOWN) {
+    if (event->key.keysym.sym == SDLK_ESCAPE) {
+      game->ui.screen = SCREEN_MAIN_MENU;
+    }
   }
 }
 
@@ -28,10 +81,12 @@ void handle_events(game_t *game) {
       }
     }
 
-    if (event.type == SDL_MOUSEMOTION) {
-      if (game->ui.screen == SCREEN_MAIN_MENU) {
-        handle_menu_events(game, &event);
-      }
+    if (game->ui.screen == SCREEN_MAIN_MENU) {
+      handle_menu_events(game, &event);
+    }
+
+    if (game->ui.screen == SCREEN_SETTINGS) {
+      handle_settings_events(game, &event);
     }
   }
 }

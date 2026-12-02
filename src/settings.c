@@ -7,6 +7,7 @@ void settings_default(settings_t *settings) {
     .screen_height=720,
     .max_width=1280,
     .max_height=720,
+    .supersample=2,
     .fps=30,
     .vsync=false,
     .fullscreen=false,
@@ -47,4 +48,48 @@ void set_fullscreen(game_t *game, bool fullscreen) {
   if (fullscreen == false) {
     SDL_SetWindowFullscreen(game->window, 0);
   }
+}
+
+void settings_init(game_t *game) {
+  static const char *const fps_options[] = {"30", "60", "120", "144"};
+
+  game->ui.setting.fps = (selector_t){
+    .rect = {100, 100, 600, 50},
+    .text = "FPS",
+    .options = fps_options,
+    .selected = 1,
+    .count = 4,
+    .bg = {70, 100, 120, 255},
+    .hcolor = {30, 50, 65, 255},
+    .border = {100, 130, 150, 255},
+    .tcolor = {0, 255, 255, 255}
+  };
+
+  static const char *const supersamp_options[] = {"1", "2", "3", "4"};
+
+  game->ui.setting.supersamp = (selector_t){
+    .rect = {100, 200, 600, 50},
+    .text = "Super-sampling Multiplier",
+    .options = supersamp_options,
+    .selected = 1,
+    .count = 4,
+    .bg = {70, 100, 120, 255},
+    .hcolor = {30, 50, 65, 255},
+    .border = {100, 130, 150, 255},
+    .tcolor = {0, 255, 255, 255}
+  };
+
+  selector_init(&(game->ui.setting.supersamp));
+  selector_init(&(game->ui.setting.fps));
+}
+
+void settings_render(game_t *game) {
+  TTF_Font *font = TTF_OpenFont("assets/fonts/regular.ttf", 32);
+  
+  if (!font) {
+    fprintf(stderr, "Font error: %s\n", TTF_GetError());
+  }
+
+  draw_selector(game, &(game->ui.setting.fps), font);
+  draw_selector(game, &(game->ui.setting.supersamp), font);
 }
