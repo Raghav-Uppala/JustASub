@@ -20,26 +20,21 @@ void dashboard_render(game_t *game) {
     fprintf(stderr, "Font error: %s\n", TTF_GetError());
   }
 
-  char text[32];
-
   // Info bar
   draw_rect(game, (SDL_Rect){20, 20, 1240, 64}, panel);
-
-  //draw_arc(game, 300, 300, 100, 15, 135, 405, (SDL_Color){0, 10, 0, 255});
-  //draw_arc(game, 300, 300, 100, 15, 135, 225, (SDL_Color){0, 100, 0, 255});
 
   // Sonar
   draw_rect(game, (SDL_Rect){20, 104, 590, 596}, panel);
 
   // Oxygen
   draw_rect(game, (SDL_Rect){632, 104, 306, 294}, panel);
-  snprintf(text, sizeof(text), "%f", game->sub.oxygen);
-  draw_centered_text(game, font, text, (SDL_Rect){632, 104, 306, 294}, (SDL_Color){10, 90, 100, 255});
+  draw_arc(game, 785, 251, 100, 15, 135, 405, (SDL_Color){0, 10, 0, 255});
+  draw_arc(game, 785, 251, 100, 15, 135, (2.7 * game->sub.oxygen) + 135, (SDL_Color){0, 100, 0, 255});
 
   // Pressure
   draw_rect(game, (SDL_Rect){956, 104, 304, 294}, panel);
-  snprintf(text, sizeof(text), "%f", game->sub.pressure);
-  draw_centered_text(game, font, text, (SDL_Rect){956, 104, 304, 294}, (SDL_Color){10, 90, 100, 255});
+  draw_arc(game, 1108, 251, 100, 15, 135, 405, (SDL_Color){0, 10, 0, 255});
+  draw_arc(game, 1108, 251, 100, 15, 135, (135 * game->sub.pressure) + 135, (SDL_Color){0, 100, 0, 255});
   
   // Hull
   draw_rect(game, (SDL_Rect){632, 418, 628, 106}, panel);
