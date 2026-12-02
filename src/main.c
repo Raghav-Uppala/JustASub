@@ -8,6 +8,7 @@
 #include "ui.h"
 #include "world.h"
 #include "submarine.h"
+#include "font_regular.h"
 
 #include <SDL2/SDL_ttf.h>
 #include <SDL2/SDL.h>
@@ -71,13 +72,19 @@ int main(){
   SDL_RenderSetLogicalSize(game.renderer,game.settings.screen_width,
                            game.settings.screen_height);
 
-  TTF_Font *font = TTF_OpenFont("assets/fonts/regular.ttf", 24 * game.settings.supersample);
+  SDL_RWops *rw = SDL_RWFromConstMem(
+    assets_fonts_regular_ttf,
+    assets_fonts_regular_ttf_len
+  );
   
-  if (!font) {
-    fprintf(stderr, "Font error: %s\n", TTF_GetError());
-  }
+  game.font = TTF_OpenFontRW(rw, 1, 24 * game.settings.supersample);
 
-  game.font = font;
+  if (game.font == NULL) {
+    SDL_DestroyRenderer(game.renderer);
+    SDL_DestroyWindow(game.window);
+    SDL_Quit();
+    return EXIT_FAILURE;
+  }
 
   // Game loop
  

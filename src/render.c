@@ -7,7 +7,7 @@
 #define MILL (1000)
 
 void render_game(game_t *game, Uint32 start) {
-  SDL_SetRenderDrawColor(game->renderer, 255, 255, 255, 250);
+  SDL_SetRenderDrawColor(game->renderer, 0, 0, 0, 250);
   SDL_RenderClear(game->renderer);
 
   if (game->ui.screen == SCREEN_MAIN_MENU) {

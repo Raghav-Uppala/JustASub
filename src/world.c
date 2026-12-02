@@ -24,7 +24,7 @@ void spawn_obstacle(game_t *game, obstacle_t *obstacle, double min_dist,
     .y = game->sub.y + distance * sin(angle),
 
     .vx = 0.0,
-    .vy = 0.0,
+    .vy = 10.0,
 
     .radius = random_range(5.0, 25.0),
     .type = OBSTACLE_ROCK,

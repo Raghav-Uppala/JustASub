@@ -13,6 +13,10 @@ SRC       := $(wildcard $(SRC_DIR)/*.c)
 OBJ       := $(SRC:$(SRC_DIR)/%.c=$(BUILD_DIR)/%.o)
 DEP       := $(OBJ:.o=.d)
 
+FONT_SRC  := assets/fonts/regular.ttf
+FONT_HDR  := include/font_regular.h
+
+
 
 .PHONY: all run clean save compile 
 all: run
@@ -24,6 +28,11 @@ $(BIN): $(OBJ)
 
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c | $(BUILD_DIR)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -MMD -MP -c $< -o $@
+
+$(FONT_HDR): $(FONT_SRC)
+	xxd -i $< > $@
+
+$(BUILD_DIR)/main.o: $(FONT_HDR)
 
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
