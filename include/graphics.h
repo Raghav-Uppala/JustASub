@@ -8,8 +8,15 @@
 typedef struct game game_t; 
 
 typedef struct {
+  SDL_Texture *texture;
+  int width;
+  int height;
+} texture_t;
+
+typedef struct {
   SDL_Rect rect;
   const char *text;
+  texture_t texture;
   bool hovered;
   SDL_Color hcolor; // color when highlighted
   SDL_Color ncolor; // color when not highlighted
@@ -59,5 +66,15 @@ void selector_layout(selector_t *selector);
 void draw_selector(game_t *game, selector_t *selector, TTF_Font *font);
 
 void click_selector(game_t *game, selector_t *setting, int x, int y, int *option);
+
+void draw_circle(game_t *game, int cx, int cy, int radius, SDL_Color color);
+
+void draw_arc(game_t *game, int cx, int cy, float radius, float thickness,
+              double start, double end, SDL_Color color);
+
+void draw_centered_texture(game_t *game, button_t *button);
+
+texture_t create_text_texture(game_t *game, TTF_Font *font, const char *text,
+                         SDL_Color color);
 
 #endif

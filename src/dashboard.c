@@ -1,6 +1,7 @@
 #include <stdio.h>
 
 #include "dashboard.h"
+#include "graphics.h"
 #include "game.h"
 
 void dashboard_init(game_t *game) {
@@ -23,6 +24,9 @@ void dashboard_render(game_t *game) {
 
   // Info bar
   draw_rect(game, (SDL_Rect){20, 20, 1240, 64}, panel);
+
+  //draw_arc(game, 300, 300, 100, 15, 135, 405, (SDL_Color){0, 10, 0, 255});
+  //draw_arc(game, 300, 300, 100, 15, 135, 225, (SDL_Color){0, 100, 0, 255});
 
   // Sonar
   draw_rect(game, (SDL_Rect){20, 104, 590, 596}, panel);

@@ -8,6 +8,7 @@ void menu_init(game_t *game) {
     .rect = (SDL_Rect){100, 100, 200, 50},
     .text = "Start Game",
     .hovered = false,
+    .texture = {0}, 
     .hcolor = (SDL_Color){30, 50, 65, 255},
     .ncolor = (SDL_Color){70, 100, 120, 255},
     .border = (SDL_Color){100, 130, 150, 255},
@@ -18,6 +19,7 @@ void menu_init(game_t *game) {
     .rect = (SDL_Rect){100, 300, 200, 50},
     .text = "Quit to Desktop",
     .hovered = false,
+    .texture = {0}, 
     .hcolor = (SDL_Color){30, 50, 65, 255},
     .ncolor = (SDL_Color){70, 100, 120, 255},
     .border = (SDL_Color){100, 130, 150, 255},
@@ -28,6 +30,7 @@ void menu_init(game_t *game) {
     .rect = (SDL_Rect){100, 200, 200, 50},
     .text = "Settings",
     .hovered = false,
+    .texture = {0},
     .hcolor = (SDL_Color){30, 50, 65, 255},
     .ncolor = (SDL_Color){70, 100, 120, 255},
     .border = (SDL_Color){100, 130, 150, 255},
@@ -36,14 +39,7 @@ void menu_init(game_t *game) {
 }
 
 void menu_render(game_t *game) {
-  TTF_Font *font = TTF_OpenFont("assets/fonts/regular.ttf",
-                                24 * game->settings.supersample);
-  
-  if (!font) {
-    fprintf(stderr, "Font error: %s\n", TTF_GetError());
-  }
-
-  draw_button(game, &(game->ui.menu.play), font);
-  draw_button(game, &(game->ui.menu.settings), font);
-  draw_button(game, &(game->ui.menu.quit), font);
+  draw_button(game, &(game->ui.menu.play), game->font);
+  draw_button(game, &(game->ui.menu.settings), game->font);
+  draw_button(game, &(game->ui.menu.quit), game->font);
 }

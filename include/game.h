@@ -3,6 +3,7 @@
 
 #include <stdbool.h>
 #include <SDL2/SDL.h>
+#include <SDL2/SDL_ttf.h>
 
 #include "settings.h"
 #include "submarine.h"
@@ -13,6 +14,7 @@ typedef struct game {
 
   SDL_Window *window;
   SDL_Renderer *renderer;
+  TTF_Font *font;
 
   settings_t settings;
   ui_t ui;

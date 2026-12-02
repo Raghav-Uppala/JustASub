@@ -3,6 +3,7 @@
 
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>
+#include <math.h>
 
 void draw_rect(game_t *game, SDL_Rect rect, SDL_Color color) {
   SDL_SetRenderDrawColor(game->renderer, color.r, color.g, color.b, color.a);
@@ -31,7 +32,13 @@ void draw_button(game_t *game, button_t *button, TTF_Font *font) {
   draw_rect(game, button->rect, (button->hovered == true) ?
             button->hcolor : button->ncolor);
 
-  draw_centered_text(game, font, button->text, button->rect, button->tcolor);
+  if (button->texture.texture != NULL) {
+    draw_centered_texture(game, button);
+  }
+  else {
+    draw_centered_text(game, font, button->text, button->rect, button->tcolor);
+    button->texture = create_text_texture(game, font, button->text, button->tcolor);
+  }
 
   SDL_SetRenderDrawColor(game->renderer, button->border.r, button->border.g, button->border.b, button->border.a);
   SDL_RenderDrawRect(game->renderer, &(button->rect));
@@ -163,7 +170,8 @@ void selector_init(selector_t *selector) {
     .hcolor = selector->hcolor,
     .ncolor = selector->bg,
     .border = selector->border,
-    .tcolor = selector->tcolor
+    .tcolor = selector->tcolor,
+    .texture = {0} 
   };
 
   selector->right = selector->left;
@@ -188,4 +196,96 @@ void click_selector(game_t *game, selector_t *selector, int x, int y, int *optio
   }
 
   *option = atoi(selector->options[selector->selected]);
+}
+
+void draw_arc(game_t *game, int cx, int cy, float radius, float thickness,
+              double start, double end, SDL_Color color) {
+    if (radius <= 0 || thickness <= 0 || start == end) {
+    return;
+  }
+
+  const double DEG_TO_RAD = acos(-1.0) / 180.0;
+
+  float inner = fmaxf(0, radius - thickness);
+  int segments = (int)ceil(fabs(end - start) / 2.0);
+
+  SDL_Vertex vertices[2 * (segments + 1)];
+  int indices[6 * segments];
+
+  // Generate vertices
+
+  for (int i = 0; i <= segments; i++) {
+    double angle = start + (end - start) * i / segments;
+    angle *= DEG_TO_RAD;
+
+    float x = cos(angle);
+    float y = sin(angle);
+
+    vertices[2 * i] = (SDL_Vertex){
+      .position = {cx + radius * x, cy + radius * y},
+      .color = color
+    };
+
+    vertices[2 * i + 1] = (SDL_Vertex){
+      .position = {cx + inner * x, cy + inner * y},
+      .color = color
+    };
+  }
+
+  // Generate triangles
+
+  for (int i = 0; i < segments; i++) {
+    int v = 2 * i;
+    int j = 6 * i;
+
+    indices[j] = v;
+    indices[j + 1] = v + 2;
+    indices[j + 2] = v + 3;
+
+    indices[j + 3] = v;
+    indices[j + 4] = v + 3;
+    indices[j + 5] = v + 1;
+  }
+
+  SDL_RenderGeometry(game->renderer, NULL,
+                     vertices, 2 * (segments + 1),
+                     indices, 6 * segments);
+}
+
+void draw_centered_texture(game_t *game, button_t *button) {
+  int ss = game->settings.supersample;
+
+  int w = button->texture.width / ss;
+  int h = button->texture.height / ss;
+
+  SDL_Rect dest = {
+    button->rect.x + (button->rect.w - w) / 2,
+    button->rect.y + (button->rect.h - h) / 2,
+    w,
+    h
+  };
+
+  SDL_RenderCopy(game->renderer, button->texture.texture,
+                 NULL, &dest);
+}
+
+texture_t create_text_texture(game_t *game, TTF_Font *font, const char *text,
+                         SDL_Color color) {
+  texture_t result = {0};
+  SDL_Surface *surface = TTF_RenderText_Blended(font, text, color);
+
+  if (surface == NULL) {
+    return result;
+  }
+
+  result.texture = SDL_CreateTextureFromSurface(game->renderer, surface);
+
+  if (result.texture != NULL) {
+    result.width = surface->w;
+    result.height = surface->h;
+  }
+
+  SDL_FreeSurface(surface);
+
+  return result;
 }

@@ -4,6 +4,10 @@
 void game_update(game_t *game, double dt) {
   if (game->ui.screen == SCREEN_GAME) {
     submarine_update(game, &(game->sub), dt);
+
+    if (game->sub.hull == 0) {
+      // gg
+    }
   }
   return;
 }

@@ -66,11 +66,13 @@ int main(){
   SDL_RenderSetLogicalSize(game.renderer,game.settings.screen_width,
                            game.settings.screen_height);
 
-  TTF_Font *font = TTF_OpenFont("assets/fonts/regular.ttf", 32 * game.settings.supersample);
-
+  TTF_Font *font = TTF_OpenFont("assets/fonts/regular.ttf", 24 * game.settings.supersample);
+  
   if (!font) {
     fprintf(stderr, "Font error: %s\n", TTF_GetError());
   }
+
+  game.font = font;
 
   // Game loop
  

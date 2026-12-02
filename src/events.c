@@ -4,6 +4,13 @@
 #include "settings.h"
 #include "graphics.h"
 
+void handle_game_events(game_t *game, SDL_Event *event) {
+  if (event->type == SDL_KEYDOWN) {
+    // add game menu
+    return;
+  }
+}
+
 void handle_menu_events(game_t *game, SDL_Event *event) {
   menu_t *menu = &(game->ui.menu);
   if (event->type == SDL_MOUSEMOTION) {
@@ -47,8 +54,8 @@ void handle_settings_events(game_t *game, SDL_Event *event) {
 
     setting->fps.left.hovered = hover_button(game, &(setting->fps.left), x, y);
     setting->fps.right.hovered = hover_button(game, &(setting->fps.right), x, y);
-    setting->supersamp.left.hovered = hover_button(game, &(setting->supersamp.left), x, y);
-    setting->supersamp.right.hovered = hover_button(game, &(setting->supersamp.right), x, y);
+    //setting->supersamp.left.hovered = hover_button(game, &(setting->supersamp.left), x, y);
+    //setting->supersamp.right.hovered = hover_button(game, &(setting->supersamp.right), x, y);
   }
 
   if ((event->type == SDL_MOUSEBUTTONDOWN) &&
@@ -57,7 +64,7 @@ void handle_settings_events(game_t *game, SDL_Event *event) {
     int y = event->motion.y;
 
     click_selector(game, &(setting->fps), x, y, &(game->settings.fps));
-    click_selector(game, &(setting->supersamp), x, y, &(game->settings.supersample));
+    //click_selector(game, &(setting->supersamp), x, y, &(game->settings.supersample));
   }
   
   if (event->type == SDL_KEYDOWN) {
@@ -89,7 +96,8 @@ void handle_events(game_t *game) {
       handle_settings_events(game, &event);
     }
 
-    //if (game->ui.screen == SCREEN_PLAY) {
-    //}
+    if (game->ui.screen == SCREEN_GAME) {
+      handle_game_events(game, &event);
+    }
   }
 }
