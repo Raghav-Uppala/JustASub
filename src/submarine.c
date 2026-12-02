@@ -1,5 +1,6 @@
 #include "submarine.h"
 #include "game.h"
+#include "graphics.h"
 
 void submarine_init(game_t *game, submarine_t *sub) {
   *sub = (submarine_t) {
@@ -11,6 +12,30 @@ void submarine_init(game_t *game, submarine_t *sub) {
     .heading = 1.0,
     .oxygen_pump = false,
     .pressure_valve = false
+  };
+
+  game->dashboard.oxygen = (gauge_t){
+    .cx = 785,
+    .cy = 251,
+    .radius = 100,
+    .thickness = 15,
+    .bg = {0, 10, 0, 255},
+    .fg = {0, 100, 0, 255},
+    .texture = {0},
+    .ttexture = {0},
+    .text = "Oxygen"
+  };
+
+  game->dashboard.pressure = (gauge_t){
+    .cx = 1108,
+    .cy = 251,
+    .radius = 100,
+    .thickness = 15,
+    .bg = {0, 10, 0, 255},
+    .fg = {0, 100, 0, 255},
+    .texture = {0},
+    .ttexture = {0},
+    .text = "Pressure"
   };
 }
 

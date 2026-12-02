@@ -7,6 +7,7 @@
 
 #include "settings.h"
 #include "submarine.h"
+#include "dashboard.h"
 #include "ui.h"
 
 typedef struct game {
@@ -19,6 +20,7 @@ typedef struct game {
   settings_t settings;
   ui_t ui;
   submarine_t sub;
+  dashboard_t dashboard;
 } game_t;
 
 #endif

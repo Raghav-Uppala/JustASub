@@ -10,6 +10,9 @@ typedef struct {
   button_t pressure_valve;
   button_t steer_left;
   button_t steer_right;
+
+  gauge_t oxygen;
+  gauge_t pressure;
 } dashboard_t;
 
 void dashboard_init(game_t *game);

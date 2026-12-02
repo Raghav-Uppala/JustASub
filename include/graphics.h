@@ -42,6 +42,21 @@ typedef struct {
   SDL_Color ncolor;
 } selector_t;
 
+typedef struct {
+  SDL_Rect rect;
+  const char *text;
+  texture_t ttexture;
+  texture_t texture;
+
+  SDL_Color bg;
+  SDL_Color fg;
+
+  int cx;
+  int cy;
+  double radius;
+  double thickness;
+} gauge_t;
+
 void draw_text(game_t *game, TTF_Font *font, const char *text, int x,
                int y, SDL_Color color);
 
@@ -65,7 +80,8 @@ void selector_layout(selector_t *selector);
 
 void draw_selector(game_t *game, selector_t *selector, TTF_Font *font);
 
-void click_selector(game_t *game, selector_t *setting, int x, int y, int *option);
+void click_selector(game_t *game, selector_t *setting, int x, int y,
+                    int *option);
 
 void draw_circle(game_t *game, int cx, int cy, int radius, SDL_Color color);
 
@@ -76,5 +92,8 @@ void draw_centered_texture(game_t *game, button_t *button);
 
 texture_t create_text_texture(game_t *game, TTF_Font *font, const char *text,
                          SDL_Color color);
+
+void draw_gauge(game_t *game, gauge_t *gauge, double progress,
+                const char *text);
 
 #endif

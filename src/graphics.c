@@ -289,3 +289,67 @@ texture_t create_text_texture(game_t *game, TTF_Font *font, const char *text,
 
   return result;
 }
+
+void draw_gauge(game_t *game, gauge_t *gauge, double progress, const char *text) {
+  if (progress < 0.0) {
+    progress = 0.0;
+  }
+  if (progress > 1.0) {
+    progress = 1.0;
+  }
+
+  if (gauge->texture.texture == NULL) {
+    int radius = (int)ceil(gauge->radius);
+    int size = 2 * radius + 2;
+
+    SDL_Texture *texture = SDL_CreateTexture(
+        game->renderer,
+        SDL_PIXELFORMAT_RGBA8888,
+        SDL_TEXTUREACCESS_TARGET,
+        size,
+        size
+    );
+
+    if (texture == NULL) {
+      return;
+    }
+
+    SDL_SetTextureBlendMode(texture, SDL_BLENDMODE_BLEND);
+
+    SDL_Texture *previous = SDL_GetRenderTarget(game->renderer);
+
+    if (SDL_SetRenderTarget(game->renderer, texture) != 0) {
+      SDL_DestroyTexture(texture);
+      return;
+    }
+
+    SDL_SetRenderDrawColor(game->renderer, 0, 0, 0, 0);
+    SDL_RenderClear(game->renderer);
+
+    draw_arc(game, size / 2, size / 2,
+             gauge->radius, gauge->thickness,
+             135, 405, gauge->bg);
+
+    SDL_SetRenderTarget(game->renderer, previous);
+
+    gauge->texture = (texture_t){
+      .texture = texture,
+      .width = size,
+      .height = size
+    };
+  }
+  SDL_Rect dest = {
+    gauge->cx - gauge->texture.width / 2,
+    gauge->cy - gauge->texture.height / 2,
+    gauge->texture.width,
+    gauge->texture.height
+  };
+
+  SDL_RenderCopy(game->renderer, gauge->texture.texture, NULL, &dest);
+
+  draw_arc(game, gauge->cx, gauge->cy,
+           gauge->radius, gauge->thickness,
+           135, 135 + progress * 270, gauge->fg);
+
+  draw_centered_text(game, game->font, text, dest, gauge->fg);
+}
