@@ -1,5 +1,6 @@
 #include "render.h"
 #include "graphics.h"
+#include "dashboard.h"
 
 #include <SDL2/SDL.h>
 
@@ -17,11 +18,10 @@ void render_game(game_t *game, Uint32 start) {
     settings_render(game);
   }
 
-  //if (game->ui.screen == SCREEN_GAME) {
-  //  game_render(game);
-  //}
+  if (game->ui.screen == SCREEN_GAME) {
+    dashboard_render(game);
+  }
 
-  //draw_rect(game, (SDL_Rect){(int)game->ui.x, 300, 50, 50}, (SDL_Color){0, 0, 255, 255});
   
   //draw_progress_bar(game, (SDL_Rect){0, 0, 400, 30}, game->ui.x/game->settings.screen_width, (SDL_Color){50, 180, 100, 255}, (SDL_Color){50, 60, 70, 255});
 

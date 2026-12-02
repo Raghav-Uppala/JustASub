@@ -3,7 +3,7 @@
 
 #include "game.h"
 
-void game_update(game_t *game);
+void game_update(game_t *game, double dt);
 
 #endif
 

@@ -6,6 +6,7 @@
 #include "graphics.h"
 #include "menu.h"
 #include "ui.h"
+#include "submarine.h"
 
 #include <SDL2/SDL_ttf.h>
 #include <SDL2/SDL.h>
@@ -25,6 +26,7 @@ int main(){
   game.ui.screen = SCREEN_MAIN_MENU;
   menu_init(&game);
   settings_init(&game);
+  submarine_init(&game, &(game.sub));
 
   // Creating the initial window
   
@@ -94,7 +96,7 @@ int main(){
     // Data updating
     
     ui_update(&(game.ui), dt, game.settings.screen_width);
-    game_update(&game);
+    game_update(&game, dt);
 
     // Rendering
     

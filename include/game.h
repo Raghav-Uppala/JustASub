@@ -5,6 +5,7 @@
 #include <SDL2/SDL.h>
 
 #include "settings.h"
+#include "submarine.h"
 #include "ui.h"
 
 typedef struct game {
@@ -15,6 +16,7 @@ typedef struct game {
 
   settings_t settings;
   ui_t ui;
+  submarine_t sub;
 } game_t;
 
 #endif

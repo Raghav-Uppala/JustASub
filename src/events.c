@@ -88,5 +88,8 @@ void handle_events(game_t *game) {
     if (game->ui.screen == SCREEN_SETTINGS) {
       handle_settings_events(game, &event);
     }
+
+    //if (game->ui.screen == SCREEN_PLAY) {
+    //}
   }
 }
