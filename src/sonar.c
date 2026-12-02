@@ -207,20 +207,34 @@ void sonar_render(game_t *game) {
     NULL,
     SDL_FLIP_NONE
   );
-
-  //double rad = sonar->angle * PI / 180.0;
-
-  //SDL_SetRenderDrawColor(renderer, 100, 255, 150, 255);
-
-  //SDL_RenderDrawLine(
-  //  renderer,
-  //  cx, cy,
-  //  cx + (int)(radius * cos(rad)),
-  //  cy + (int)(radius * sin(rad))
-  //);
-
-  //SDL_Rect center = {cx - 3, cy - 3, 7, 7};
-  //SDL_RenderFillRect(renderer, &center);
-
-  //SDL_SetRenderDrawBlendMode(renderer, previous_blend);
+  double scale = sonar->radius / sonar->range;
+  
+  SDL_SetRenderDrawColor(renderer, 100, 255, 150, 255);
+  
+  for (int i = 0; i < MAX_OBSTACLES; i++) {
+    obstacle_t *obstacle = &game->world.obstacles[i];
+  
+    if (!obstacle->active) {
+      continue;
+    }
+  
+    double dx = obstacle->x - game->sub.x;
+    double dy = obstacle->y - game->sub.y;
+  
+    if (dx * dx + dy * dy > sonar->range * sonar->range) {
+      continue;
+    }
+  
+    int x = cx + (int)(dx * scale);
+    int y = cy + (int)(dy * scale);
+  
+    SDL_Rect blip = {
+      x - 3,
+      y - 3,
+      6,
+      6
+    };
+  
+    SDL_RenderFillRect(renderer, &blip);
+  }
 }

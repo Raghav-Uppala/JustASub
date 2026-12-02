@@ -10,12 +10,16 @@ typedef struct {
   double pressure;
   double hull;
 
-  double distance;
-  double speed;
-  double heading;
   
   bool oxygen_pump;
   bool pressure_valve;
+
+  double x;
+  double y;
+  
+  double distance;
+  double speed;
+  double heading;
 } submarine_t;
 
 

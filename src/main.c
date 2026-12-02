@@ -6,6 +6,7 @@
 #include "graphics.h"
 #include "menu.h"
 #include "ui.h"
+#include "world.h"
 #include "submarine.h"
 
 #include <SDL2/SDL_ttf.h>
@@ -13,9 +14,10 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 
 int main(){  
-  // Setting game state
+  // Setting game state and initing all
 
   game_t game = (game_t){0};
   game.running = true;
@@ -27,6 +29,9 @@ int main(){
   menu_init(&game);
   settings_init(&game);
   submarine_init(&game, &(game.sub));
+
+  srand((unsigned int)time(NULL));
+  world_init(&game);
 
   // Creating the initial window
   

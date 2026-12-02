@@ -5,6 +5,7 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>
 
+#include "world.h"
 #include "settings.h"
 #include "submarine.h"
 #include "dashboard.h"
@@ -23,6 +24,7 @@ typedef struct game {
   submarine_t sub;
   dashboard_t dashboard;
   sonar_t sonar;
+  world_t world;
 } game_t;
 
 #endif

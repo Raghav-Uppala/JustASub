@@ -1,0 +1,61 @@
+#include <stdlib.h>
+#include <math.h>
+
+#include "world.h"
+#include "game.h"
+
+#define PI (3.14159265358979323846)
+
+double random_range(double min, double max) {
+  return min + (max - min) * ((double)rand() / RAND_MAX);
+}
+
+void spawn_obstacle(game_t *game, obstacle_t *obstacle, double min_dist,
+                    double max_dist) {
+  double angle = random_range(0.0, 2.0 * PI);
+
+  double distance = sqrt(random_range(
+    min_dist * min_dist,
+    max_dist * max_dist
+  ));
+
+  *obstacle = (obstacle_t){
+    .x = game->sub.x + distance * cos(angle),
+    .y = game->sub.y + distance * sin(angle),
+
+    .vx = 0.0,
+    .vy = 0.0,
+
+    .radius = random_range(5.0, 25.0),
+    .type = OBSTACLE_ROCK,
+    .active = true
+  };
+}
+
+void world_init(game_t *game) {
+  for (int i = 0; i < MAX_OBSTACLES; i++) {
+    spawn_obstacle( game, &game->world.obstacles[i], 100.0, 1000.0);
+  }
+}
+
+void world_update(game_t *game, double dt) {
+  for (int i = 0; i < MAX_OBSTACLES; i++) {
+    obstacle_t *obstacle = &game->world.obstacles[i];
+
+    if (!obstacle->active) {
+      continue;
+    }
+
+    obstacle->x += obstacle->vx * dt;
+    obstacle->y += obstacle->vy * dt;
+
+    double dx = obstacle->x - game->sub.x;
+    double dy = obstacle->y - game->sub.y;
+
+    double distance_sq = dx * dx + dy * dy;
+
+    if (distance_sq > 1200.0 * 1200.0) {
+      spawn_obstacle(game, obstacle, 950.0, 1100.0);
+    }
+  }
+}
