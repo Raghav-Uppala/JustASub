@@ -65,14 +65,14 @@ void settings_init(game_t *game) {
     .tcolor = {0, 255, 255, 255}
   };
 
-  static const char *const supersamp_options[] = {"1", "2", "3", "4"};
+  static const char *const supersamp_options[] = {"1", "2", "3", "4", "5", "6"};
 
   game->ui.setting.supersamp = (selector_t){
     .rect = {100, 200, 600, 50},
     .text = "Super-sampling Multiplier",
     .options = supersamp_options,
     .selected = 1,
-    .count = 4,
+    .count = 6,
     .bg = {70, 100, 120, 255},
     .hcolor = {30, 50, 65, 255},
     .border = {100, 130, 150, 255},
@@ -84,7 +84,7 @@ void settings_init(game_t *game) {
 }
 
 void settings_render(game_t *game) {
-  TTF_Font *font = TTF_OpenFont("assets/fonts/regular.ttf", 32);
+  TTF_Font *font = TTF_OpenFont("assets/fonts/regular.ttf", 24 * game->settings.supersample);
   
   if (!font) {
     fprintf(stderr, "Font error: %s\n", TTF_GetError());

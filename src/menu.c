@@ -36,7 +36,8 @@ void menu_init(game_t *game) {
 }
 
 void menu_render(game_t *game) {
-  TTF_Font *font = TTF_OpenFont("assets/fonts/regular.ttf", 32);
+  TTF_Font *font = TTF_OpenFont("assets/fonts/regular.ttf",
+                                24 * game->settings.supersample);
   
   if (!font) {
     fprintf(stderr, "Font error: %s\n", TTF_GetError());
