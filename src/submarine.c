@@ -42,7 +42,7 @@ void submarine_init(game_t *game, submarine_t *sub) {
   game->sonar = (sonar_t){
     .angle = 0.0,
     .speed = 90.0,
-    .range = 500.0,
+    .range = 200.0,
     .fade_time = 4.0,
 
     .center_x = 315,

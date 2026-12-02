@@ -353,3 +353,17 @@ void draw_gauge(game_t *game, gauge_t *gauge, double progress, const char *text)
 
   draw_centered_text(game, game->font, text, dest, gauge->fg);
 }
+
+void draw_circle(game_t *game, int cx, int cy,
+                 int radius, SDL_Color color) {
+  SDL_SetRenderDrawColor(game->renderer,
+                         color.r, color.g, color.b, color.a);
+
+  for (int y = -radius; y <= radius; y++) {
+    int x = (int)sqrt(radius * radius - y * y);
+
+    SDL_RenderDrawLine(game->renderer,
+                       cx - x, cy + y,
+                       cx + x, cy + y);
+  }
+}

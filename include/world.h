@@ -3,7 +3,7 @@
 
 #include <stdbool.h>
 
-#define MAX_OBSTACLES 128
+#define MAX_OBSTACLES 50
 
 typedef struct game game_t;
 

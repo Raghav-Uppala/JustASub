@@ -23,8 +23,8 @@ void spawn_obstacle(game_t *game, obstacle_t *obstacle, double min_dist,
     .x = game->sub.x + distance * cos(angle),
     .y = game->sub.y + distance * sin(angle),
 
-    .vx = 0.0,
-    .vy = 10.0,
+    .vx = random_range(-10, 10),
+    .vy = random_range(1, 50),
 
     .radius = random_range(5.0, 25.0),
     .type = OBSTACLE_ROCK,
@@ -34,7 +34,7 @@ void spawn_obstacle(game_t *game, obstacle_t *obstacle, double min_dist,
 
 void world_init(game_t *game) {
   for (int i = 0; i < MAX_OBSTACLES; i++) {
-    spawn_obstacle( game, &game->world.obstacles[i], 100.0, 1000.0);
+    spawn_obstacle( game, &game->world.obstacles[i], 50.0, 200.0);
   }
 }
 
@@ -57,7 +57,7 @@ void world_update(game_t *game, double dt) {
     double collision_radius = game->sub.col_radius + obstacle->radius;
 
     if (distance_sq <= collision_radius * collision_radius) {
-      game->sub.hull -= 0.15 * dt;
+      game->sub.hull -= 5 * dt;
 
       if (game->sub.hull < 0.0) {
         game->sub.hull = 0.0;

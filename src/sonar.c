@@ -237,4 +237,10 @@ void sonar_render(game_t *game) {
   
     SDL_RenderFillRect(renderer, &blip);
   }
+
+  int sub_radius = (int)ceil(
+    game->sub.col_radius * sonar->radius / sonar->range
+  );
+
+  draw_circle(game, cx, cy, sub_radius, (SDL_Color){150, 255, 180, 255});
 }
