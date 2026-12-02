@@ -105,7 +105,7 @@ int main(){
 
     // Event handing
     
-    handle_events(&game);
+    handle_events(&game, dt);
 
     // Data updating
     

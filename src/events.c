@@ -4,9 +4,19 @@
 #include "settings.h"
 #include "graphics.h"
 
-void handle_game_events(game_t *game, SDL_Event *event) {
+void handle_game_events(game_t *game, SDL_Event *event, double dt) {
   if (event->type == SDL_KEYDOWN) {
-    // add game menu
+    if ((event->key.keysym.sym == SDLK_a) || (event->key.keysym.sym == SDLK_LEFT)) {
+      game->sub.x -= game->sub.speed * dt;
+    }
+
+    if ((event->key.keysym.sym == SDLK_d) || (event->key.keysym.sym == SDLK_RIGHT)) {
+      game->sub.x += game->sub.speed * dt;
+    }
+
+    if (event->key.keysym.sym == SDLK_ESCAPE) {
+      // add pause menu
+    }
     return;
   }
 }
@@ -74,7 +84,7 @@ void handle_settings_events(game_t *game, SDL_Event *event) {
   }
 }
 
-void handle_events(game_t *game) {
+void handle_events(game_t *game, double dt) {
   SDL_Event event;
 
   while (SDL_PollEvent(&event)) {
@@ -97,7 +107,7 @@ void handle_events(game_t *game) {
     }
 
     if (game->ui.screen == SCREEN_GAME) {
-      handle_game_events(game, &event);
+      handle_game_events(game, &event, dt);
     }
   }
 }

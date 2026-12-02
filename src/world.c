@@ -33,12 +33,17 @@ void spawn_obstacle(game_t *game, obstacle_t *obstacle, double min_dist,
 }
 
 void world_init(game_t *game) {
+  double spawn_min = game->sonar.range * 1;
+  double spawn_max = game->sonar.range * 2;
   for (int i = 0; i < MAX_OBSTACLES; i++) {
-    spawn_obstacle( game, &game->world.obstacles[i], 50.0, 200.0);
+    spawn_obstacle( game, &game->world.obstacles[i], spawn_min, spawn_max);
   }
 }
 
 void world_update(game_t *game, double dt) {
+  double spawn_min = game->sonar.range * 1;
+  double spawn_max = game->sonar.range * 2;
+  double despawn = game->sonar.range * 2.1;
   for (int i = 0; i < MAX_OBSTACLES; i++) {
     obstacle_t *obstacle = &game->world.obstacles[i];
 
@@ -57,16 +62,16 @@ void world_update(game_t *game, double dt) {
     double collision_radius = game->sub.col_radius + obstacle->radius;
 
     if (distance_sq <= collision_radius * collision_radius) {
-      game->sub.hull -= 5 * dt;
+      game->sub.hull -= 0.15;
 
       if (game->sub.hull < 0.0) {
         game->sub.hull = 0.0;
       }
-      spawn_obstacle(game, obstacle, 950.0, 1100.0);
+      spawn_obstacle(game, obstacle, spawn_min, spawn_max);
     }
 
-    if (distance_sq > 1200.0 * 1200.0) {
-      spawn_obstacle(game, obstacle, 950.0, 1100.0);
+    if (distance_sq > despawn * despawn) {
+      spawn_obstacle(game, obstacle, spawn_min, spawn_max);
     }
   }
 }
