@@ -6,16 +6,17 @@
 
 void handle_game_events(game_t *game, SDL_Event *event, double dt) {
   if (event->type == SDL_KEYDOWN) {
-    if ((event->key.keysym.sym == SDLK_a) || (event->key.keysym.sym == SDLK_LEFT)) {
-      game->sub.x -= game->sub.speed * dt;
-    }
+    if (game->paused == false) {
+      if ((event->key.keysym.sym == SDLK_a) || (event->key.keysym.sym == SDLK_LEFT)) {
+        game->sub.x -= game->sub.speed * dt;
+      }
 
-    if ((event->key.keysym.sym == SDLK_d) || (event->key.keysym.sym == SDLK_RIGHT)) {
-      game->sub.x += game->sub.speed * dt;
+      if ((event->key.keysym.sym == SDLK_d) || (event->key.keysym.sym == SDLK_RIGHT)) {
+        game->sub.x += game->sub.speed * dt;
+      }
     }
-
     if (event->key.keysym.sym == SDLK_ESCAPE) {
-      // pause menu
+      game->paused = !game->paused;
     }
   }
 

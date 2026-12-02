@@ -103,12 +103,12 @@ void submarine_update(game_t *game, submarine_t *sub, double dt) {
   }
 
   if (sub->oxygen < 20.0) {
-    sub->hull -= 3.0 * dt;
+    sub->hull -= 0.05 * dt;
   }
 
   if (sub->pressure > 2.0 ||
       sub->pressure < 0.5) {
-    sub->hull -= 5.0 * dt;
+    sub->hull -= 0.01 * dt;
   }
 
   if (sub->hull < 0.0) {

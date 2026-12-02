@@ -14,6 +14,7 @@
 
 typedef struct game {
   bool running;
+  bool paused;
 
   SDL_Window *window;
   SDL_Renderer *renderer;
