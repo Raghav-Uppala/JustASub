@@ -30,6 +30,7 @@ int main(){
   menu_init(&game);
   settings_init(&game);
   submarine_init(&game, &(game.sub));
+  pause_menu_init(&game);
 
   srand((unsigned int)time(NULL));
   world_init(&game);

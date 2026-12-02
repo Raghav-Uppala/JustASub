@@ -5,6 +5,7 @@
 #include "menu.h"
 #include "settings.h"
 #include "dashboard.h"
+#include "graphics.h"
 
 typedef enum {
   SCREEN_MAIN_MENU,
@@ -13,15 +14,24 @@ typedef enum {
 } screen_t;
 
 typedef struct {
+  button_t resume;
+  button_t settings;
+  button_t quit;
+} pause_menu_t;
+
+typedef struct {
   double x;
   double speed;
+
+  pause_menu_t pause;
 
   screen_t screen;
   menu_t menu;
   settings_page_t setting;
-  dashboard_t dashboard;
 } ui_t;
 
 void ui_update(ui_t *ui, double dt, int width);
+
+void pause_menu_init(game_t *game);
 
 #endif

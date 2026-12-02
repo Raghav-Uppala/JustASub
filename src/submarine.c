@@ -78,8 +78,8 @@ void submarine_init(game_t *game, submarine_t *sub) {
 void submarine_update(game_t *game, submarine_t *sub, double dt) {
   // Natural system changes
 
+  sub->pressure += 0.02 * (1.0 + 4.0 * pow(sub->oxygen / 100.0, 3)) * dt;
   sub->oxygen -= 0.8 * dt;
-  sub->pressure += 0.02 * dt;
 
   // Player-controlled systems
 
@@ -87,10 +87,12 @@ void submarine_update(game_t *game, submarine_t *sub, double dt) {
     sub->oxygen += 4.0 * dt;
     sub->pressure += 0.08 * dt;
   }
+
   if (sub->pressure_valve) {
     sub->pressure -= 0.15 * dt;
     sub->oxygen -= 2.0 * dt;
   }
+
   if (sub->oxygen > 100.0) {
     sub->oxygen = 100.0;
   }
