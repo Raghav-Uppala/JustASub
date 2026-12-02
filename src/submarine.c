@@ -85,8 +85,8 @@ void submarine_update(game_t *game, submarine_t *sub, double dt) {
   // Player-controlled systems
 
   if (sub->oxygen_pump) {
-    sub->oxygen += 4.0 * dt;
-    sub->pressure += 0.08 * dt;
+    sub->oxygen += 7.0 * dt;
+    sub->pressure += 0.1 * dt;
   }
 
   if (sub->pressure_valve) {
