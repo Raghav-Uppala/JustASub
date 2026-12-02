@@ -21,6 +21,7 @@ typedef struct game {
   SDL_Window *window;
   SDL_Renderer *renderer;
   TTF_Font *font;
+  TTF_Font *font_large;
 
   settings_t settings;
   ui_t ui;

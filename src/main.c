@@ -77,8 +77,14 @@ int main(){
     assets_fonts_regular_ttf,
     assets_fonts_regular_ttf_len
   );
+
+  SDL_RWops *rw_l = SDL_RWFromConstMem(
+    assets_fonts_regular_ttf,
+    assets_fonts_regular_ttf_len
+  );
   
   game.font = TTF_OpenFontRW(rw, 1, 24 * game.settings.supersample);
+  game.font_large = TTF_OpenFontRW(rw_l, 1, 80 * game.settings.supersample);
 
   if (game.font == NULL) {
     SDL_DestroyRenderer(game.renderer);
