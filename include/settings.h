@@ -23,7 +23,7 @@ typedef struct {
 
 typedef struct {
   selector_t fps;
-  selector_t supersamp; // supersampling multiplier
+  selector_t difficulty;
 } settings_page_t;
 
 // Adds default settings for every field

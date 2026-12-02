@@ -19,7 +19,6 @@
 
 int main(){  
   // Setting game state and initing all
-
   game_t game = (game_t){0};
   game.running = true;
   settings_default(&game.settings);
@@ -31,6 +30,7 @@ int main(){
   settings_init(&game);
   submarine_init(&game, &(game.sub));
   pause_menu_init(&game);
+  death_screen_init(&game);
 
   srand((unsigned int)time(NULL));
   world_init(&game);

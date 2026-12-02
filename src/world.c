@@ -19,12 +19,14 @@ void spawn_obstacle(game_t *game, obstacle_t *obstacle, double min_dist,
     max_dist * max_dist
   ));
 
+  double mult = fmin(1.0 + ((game->sub.distance * 2 * game->settings.difficulty) / 1000), 5.0 + game->settings.difficulty);
+
   *obstacle = (obstacle_t){
     .x = game->sub.x + distance * cos(angle),
     .y = game->sub.y + distance * sin(angle),
 
     .vx = random_range(-10, 10),
-    .vy = random_range(1, 50),
+    .vy = random_range(10 + mult, 50 + mult) * mult,
 
     .radius = random_range(2.0, 7.0),
     .type = OBSTACLE_ROCK,
@@ -35,7 +37,7 @@ void spawn_obstacle(game_t *game, obstacle_t *obstacle, double min_dist,
 void world_init(game_t *game) {
   double spawn_min = game->sonar.range * 1;
   double spawn_max = game->sonar.range * 2;
-  for (int i = 0; i < MAX_OBSTACLES; i++) {
+  for (int i = 0; i < (int)(MAX_OBSTACLES * (0.5 + 0.25 * game->settings.difficulty)); i++) {
     spawn_obstacle( game, &game->world.obstacles[i], spawn_min, spawn_max);
   }
 }

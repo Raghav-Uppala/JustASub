@@ -20,10 +20,15 @@ typedef struct {
 } pause_menu_t;
 
 typedef struct {
+  button_t quit;
+} death_t;
+
+typedef struct {
   double x;
   double speed;
 
   pause_menu_t pause;
+  death_t death;
 
   screen_t screen;
   menu_t menu;
@@ -34,4 +39,11 @@ void ui_update(ui_t *ui, double dt, int width);
 
 void pause_menu_init(game_t *game);
 
+void render_pause_menu(game_t *game);
+
+void death_screen_init(game_t *game);
+
+void render_death_screen(game_t *game);
+
 #endif
+

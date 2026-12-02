@@ -15,6 +15,8 @@
 typedef struct game {
   bool running;
   bool paused;
+  bool run_start;
+  bool run_end;
 
   SDL_Window *window;
   SDL_Renderer *renderer;
@@ -27,5 +29,7 @@ typedef struct game {
   sonar_t sonar;
   world_t world;
 } game_t;
+
+void game_reset(game_t *game);
 
 #endif

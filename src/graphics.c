@@ -351,7 +351,7 @@ void draw_gauge(game_t *game, gauge_t *gauge, double progress, const char *text)
            gauge->radius, gauge->thickness,
            135, 135 + progress * 270, gauge->fg);
 
-  draw_centered_text(game, game->font, text, dest, gauge->fg);
+  draw_centered_text(game, game->font, text, dest, gauge->txt);
 }
 
 void draw_circle(game_t *game, int cx, int cy,

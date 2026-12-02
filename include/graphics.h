@@ -50,6 +50,7 @@ typedef struct {
 
   SDL_Color bg;
   SDL_Color fg;
+  SDL_Color txt;
 
   int cx;
   int cy;

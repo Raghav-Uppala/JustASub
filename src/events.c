@@ -3,6 +3,9 @@
 #include "events.h"
 #include "settings.h"
 #include "graphics.h"
+#include "game.h"
+
+#include <time.h>
 
 void handle_game_events(game_t *game, SDL_Event *event, double dt) {
   if (event->type == SDL_KEYDOWN) {
@@ -15,44 +18,70 @@ void handle_game_events(game_t *game, SDL_Event *event, double dt) {
         game->sub.x += game->sub.speed * dt;
       }
     }
-    if (event->key.keysym.sym == SDLK_ESCAPE) {
+    if ((event->key.keysym.sym == SDLK_ESCAPE) && (game->run_end == false)) {
       game->paused = !game->paused;
     }
   }
 
-  if ((event->type == SDL_MOUSEMOTION &&
-      (game->paused == false))) {
+  if (event->type == SDL_MOUSEMOTION) {
     int x = event->motion.x;
     int y = event->motion.y;
-
-    game->dashboard.oxygen_pump.hovered = hover_button(game, &(game->dashboard.oxygen_pump), x, y);
-    game->dashboard.pressure_valve.hovered = hover_button(game, &(game->dashboard.pressure_valve), x, y);
+    if (game->run_end == true) {
+      game->ui.death.quit.hovered = hover_button(game, &(game->ui.death.quit), x, y);
+    }
+    else if (game->paused == false) {
+      game->dashboard.oxygen_pump.hovered = hover_button(game, &(game->dashboard.oxygen_pump), x, y);
+      game->dashboard.pressure_valve.hovered = hover_button(game, &(game->dashboard.pressure_valve), x, y);
+    }
+    else if (game->run_end == false) {
+      game->ui.pause.settings.hovered = hover_button(game, &(game->ui.pause.settings), x, y);
+      game->ui.pause.resume.hovered = hover_button(game, &(game->ui.pause.resume), x, y);
+      game->ui.pause.quit.hovered = hover_button(game, &(game->ui.pause.quit), x, y);
+    }
   }
 
   if ((event->type == SDL_MOUSEBUTTONDOWN) &&
-      (event->button.button == SDL_BUTTON_LEFT) &&
-      (game->paused == false)) {
+      (event->button.button == SDL_BUTTON_LEFT)) {
     int x = event->motion.x;
     int y = event->motion.y;
-    if (hover_button(game, &game->dashboard.oxygen_pump, x, y) == true) {
-      game->sub.oxygen_pump = !game->sub.oxygen_pump;
-      if (game->sub.oxygen_pump == true) {
-        game->dashboard.oxygen_pump.ncolor = game->dashboard.oxygen_pump.hcolor;
-      }
-      if (game->sub.oxygen_pump == false) {
-        game->dashboard.oxygen_pump.ncolor = (SDL_Color){70, 100, 120, 255};
+    if (game->run_end == true) {
+      if (hover_button(game, &game->ui.death.quit, x, y) == true) {
+        game_reset(game);
+        game->paused = false;
+        game->ui.screen = SCREEN_MAIN_MENU;
       }
     }
-    if (hover_button(game, &game->dashboard.pressure_valve, x, y) == true) {
-      game->sub.pressure_valve = !game->sub.pressure_valve;
-      if (game->sub.pressure_valve == true) {
-        game->dashboard.pressure_valve.ncolor = game->dashboard.pressure_valve.hcolor;
+    if (game->paused == false) {
+      if (hover_button(game, &game->dashboard.oxygen_pump, x, y) == true) {
+        game->sub.oxygen_pump = !game->sub.oxygen_pump;
+        if (game->sub.oxygen_pump == true) {
+          game->dashboard.oxygen_pump.ncolor = game->dashboard.oxygen_pump.hcolor;
+        }
+        if (game->sub.oxygen_pump == false) {
+          game->dashboard.oxygen_pump.ncolor = (SDL_Color){70, 100, 120, 255};
+        }
       }
-      if (game->sub.pressure_valve == false) {
-        game->dashboard.pressure_valve.ncolor = (SDL_Color){70, 100, 120, 255};
+      if (hover_button(game, &game->dashboard.pressure_valve, x, y) == true) {
+        game->sub.pressure_valve = !game->sub.pressure_valve;
+        if (game->sub.pressure_valve == true) {
+          game->dashboard.pressure_valve.ncolor = game->dashboard.pressure_valve.hcolor;
+        }
+        if (game->sub.pressure_valve == false) {
+          game->dashboard.pressure_valve.ncolor = (SDL_Color){70, 100, 120, 255};
+        }
       }
     }
-   
+    else if (game->run_end == false) {
+      if (hover_button(game, &game->ui.pause.settings, x, y) == true) {
+        game->ui.screen = SCREEN_SETTINGS;
+      }
+      if (hover_button(game, &game->ui.pause.quit, x, y) == true) {
+        game->ui.screen = SCREEN_MAIN_MENU;
+      }
+      if (hover_button(game, &game->ui.pause.resume, x, y) == true) {
+        game->paused = false;
+      }
+    }
   }
 }
 
@@ -73,6 +102,7 @@ void handle_menu_events(game_t *game, SDL_Event *event) {
     int y = event->motion.y;
     if (hover_button(game, &menu->play, x, y) == true) {
       game->ui.screen = SCREEN_GAME;
+      game->run_start = true;
     }
     
     if (hover_button(game, &menu->settings, x, y) == true) {
@@ -99,8 +129,8 @@ void handle_settings_events(game_t *game, SDL_Event *event) {
 
     setting->fps.left.hovered = hover_button(game, &(setting->fps.left), x, y);
     setting->fps.right.hovered = hover_button(game, &(setting->fps.right), x, y);
-    //setting->supersamp.left.hovered = hover_button(game, &(setting->supersamp.left), x, y);
-    //setting->supersamp.right.hovered = hover_button(game, &(setting->supersamp.right), x, y);
+    setting->difficulty.left.hovered = hover_button(game, &(setting->difficulty.left), x, y);
+    setting->difficulty.right.hovered = hover_button(game, &(setting->difficulty.right), x, y);
   }
 
   if ((event->type == SDL_MOUSEBUTTONDOWN) &&
@@ -109,12 +139,18 @@ void handle_settings_events(game_t *game, SDL_Event *event) {
     int y = event->motion.y;
 
     click_selector(game, &(setting->fps), x, y, &(game->settings.fps));
-    //click_selector(game, &(setting->supersamp), x, y, &(game->settings.supersample));
+    click_selector(game, &(setting->difficulty), x, y, &(game->settings.difficulty));
   }
   
   if (event->type == SDL_KEYDOWN) {
     if (event->key.keysym.sym == SDLK_ESCAPE) {
-      game->ui.screen = SCREEN_MAIN_MENU;
+      if (game->run_start == true) {
+        game->ui.screen = SCREEN_GAME;
+        game->paused = true;
+      }
+      else {
+        game->ui.screen = SCREEN_MAIN_MENU;
+      }
     }
   }
 }
@@ -136,12 +172,10 @@ void handle_events(game_t *game, double dt) {
     if (game->ui.screen == SCREEN_MAIN_MENU) {
       handle_menu_events(game, &event);
     }
-
-    if (game->ui.screen == SCREEN_SETTINGS) {
+    else if (game->ui.screen == SCREEN_SETTINGS) {
       handle_settings_events(game, &event);
     }
-
-    if (game->ui.screen == SCREEN_GAME) {
+    else if (game->ui.screen == SCREEN_GAME) {
       handle_game_events(game, &event, dt);
     }
   }

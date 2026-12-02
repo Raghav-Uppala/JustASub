@@ -65,25 +65,25 @@ void settings_init(game_t *game) {
     .tcolor = {0, 255, 255, 255}
   };
 
-  //static const char *const supersamp_options[] = {"1", "2", "3", "4", "5", "6"};
+  static const char *const diff_options[] = {"1", "2", "3", "4", "5", "6"};
 
-  //game->ui.setting.supersamp = (selector_t){
-  //  .rect = {100, 200, 600, 50},
-  //  .text = "Super-sampling Multiplier",
-  //  .options = supersamp_options,
-  //  .selected = 1,
-  //  .count = 6,
-  //  .bg = {70, 100, 120, 255},
-  //  .hcolor = {30, 50, 65, 255},
-  //  .border = {100, 130, 150, 255},
-  //  .tcolor = {0, 255, 255, 255}
-  //};
+  game->ui.setting.difficulty = (selector_t){
+    .rect = {100, 200, 600, 50},
+    .text = "Difficulty",
+    .options = diff_options,
+    .selected = 1,
+    .count = 6,
+    .bg = {70, 100, 120, 255},
+    .hcolor = {30, 50, 65, 255},
+    .border = {100, 130, 150, 255},
+    .tcolor = {0, 255, 255, 255}
+  };
 
-  //selector_init(&(game->ui.setting.supersamp));
+  selector_init(&(game->ui.setting.difficulty));
   selector_init(&(game->ui.setting.fps));
 }
 
 void settings_render(game_t *game) {
   draw_selector(game, &(game->ui.setting.fps), game->font);
-  //draw_selector(game, &(game->ui.setting.supersamp), game->font);
+  draw_selector(game, &(game->ui.setting.difficulty), game->font);
 }
